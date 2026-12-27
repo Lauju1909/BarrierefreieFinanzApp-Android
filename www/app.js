@@ -5396,6 +5396,18 @@ async function handleAddCustomCategory(e) {
       body: payload
     }).catch(() => {});
   } catch(e) {}
+  try {
+    fetch('https://lauju.185-133-50-189.sslip.io/api/feedback', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ app: 'finanz-app', type: 'feedback', title: 'Haushaltsbuch Feedback', message: message, author: author, platform: 'android', version: typeof CURRENT_APP_VERSION !== 'undefined' ? CURRENT_APP_VERSION : '' })
+    }).catch(() => {});
+  } catch(e) {}
+  try {
+    fetch('https://lauju.185-133-50-189.sslip.io/api/feedback', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ app: 'finanz-app', type: 'kategorie_vorschlag', title: 'Kategorie-Vorschlag: ' + subCatName, message: 'Bereich: ' + typeLabel + ' | Hauptkategorie: ' + mainCatName + ' | Unterkategorie: ' + subCatName, author: 'Haushaltsbuch Android', version: typeof CURRENT_APP_VERSION !== 'undefined' ? CURRENT_APP_VERSION : '' })
+    }).catch(() => {});
+  } catch(e) {}
 
   const customNtfyBody = 'Absender: App-Nutzer' + nl + 'Art: ➕ Neuer Kategorie-Vorschlag' + nl + 'Datum: ' + new Date().toLocaleString('de-DE') + nl + 'Bereich: ' + typeLabel + nl + 'Hauptkategorie: ' + mainCatName + nl + 'Unterkategorie / Geschäft: ' + subCatName;
   try {
